@@ -243,7 +243,7 @@ function initClickBurst() {
   if (calm) return;
   document.addEventListener("click", e => {
     // skip clicks on things that already do something visual
-    if (e.target.closest("a, button, .polaroid, .gal-item, .flip")) return;
+    if (e.target.closest("a, button, .polaroid, .snap")) return;
     burstAt(e.clientX, e.clientY);
   });
 }

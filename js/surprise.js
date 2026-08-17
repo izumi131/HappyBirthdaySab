@@ -8,29 +8,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.getElementById("ageLine").textContent  = `${DATA.age} years of you`;
   document.getElementById("bigWish").textContent  = DATA.surprise.wish;
-  document.getElementById("wishNote").textContent = DATA.surprise.note;
   document.getElementById("wishClose").textContent = DATA.surprise.close;
   document.getElementById("finalSign").innerHTML  = `— ${DATA.from} 🤍`;
-
-  /* video, or a friendly note if it isn't there yet */
-  const frame = document.getElementById("videoFrame");
-  if (DATA.surprise.video) {
-    const v = document.createElement("video");
-    v.src = DATA.surprise.video;
-    v.controls = true;
-    v.playsInline = true;
-    v.preload = "metadata";
-    v.addEventListener("error", () => {
-      frame.innerHTML =
-        `<div class="video-missing">🎬<br>Your video goes here.<br>
-         <small>Drop it in <b>assets/video/</b> and set the filename in <b>js/data.js</b>.</small></div>`;
-    }, { once: true });
-    // pause the background song while she watches
-    v.addEventListener("play", () => Music.pause());
-    frame.appendChild(v);
-  } else {
-    frame.classList.add("hidden");
-  }
 
   let wished = false;
 

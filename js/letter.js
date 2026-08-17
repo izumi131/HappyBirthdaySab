@@ -47,9 +47,9 @@ document.addEventListener("DOMContentLoaded", () => {
           clearInterval(timer);
           p.classList.remove("typing");
           pi++;
-          setTimeout(nextParagraph, 420);
+          setTimeout(nextParagraph, 380);
         }
-      }, 62);
+      }, 42);
     }
 
     nextParagraph();
@@ -90,44 +90,14 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
 
-  /* ----- reasons flip cards ----- */
-  const grid = document.getElementById("reasons");
-
-  DATA.reasons.forEach((reason, i) => {
-    const card = document.createElement("button");
-    card.className = "flip reveal";
-    card.type = "button";
-    card.setAttribute("aria-label", reason.title + " — tap to read");
-
-    card.innerHTML = `
-      <div class="flip-in">
-        <div class="flip-face flip-front">
-          <div class="num">${String(i + 1).padStart(2, "0")}</div>
-          <div class="ttl">${reason.title}</div>
-          <div class="hint">tap me</div>
-        </div>
-        <div class="flip-face flip-back">${reason.text}</div>
-      </div>`;
-
-    card.addEventListener("click", e => {
-      card.classList.toggle("flipped");
-      if (card.classList.contains("flipped")) {
-        burstAt(e.clientX, e.clientY, ["💜", "✨", "🩷"]);
-      }
-    });
-
-    grid.appendChild(card);
-  });
-
   /* ----- placed stickers ----- */
   // a bunny peeking over the corner of the letter
   placeAccent(letter, ART.bunny, "br", 92, 8);
   placeAccent(letter, ART.flowerWhite, "tl", 58, -14);
 
-  const bands = document.querySelectorAll(".band");
-  decorateSection(bands[0], ART.flowerPink, "top:10%;right:-3%;opacity:.22", 180, 18);
-  decorateSection(bands[1], ART.bow,        "top:6%;left:-2%;opacity:.2",    140, -14);
-  decorateSection(bands[1], ART.cat,        "bottom:3%;right:-2%;opacity:.22", 150, 10);
+  const band = document.querySelector("section.band");
+  decorateSection(band, ART.flowerPink, "top:8%;right:-3%;opacity:.22",  180, 18);
+  decorateSection(band, ART.cat,        "bottom:4%;left:-3%;opacity:.2", 150, -10);
 
   refreshReveal();
   buildPageNav(document.getElementById("pagenav"), PAGES[1], PAGES[3]);

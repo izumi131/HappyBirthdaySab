@@ -152,100 +152,117 @@ const DATA = {
   letter: {
     salutation: "Sabine baby,",
     paragraphs: [
-      "Happy birthday baby. Eighteen. I still can't believe how fast this all went — from that one random night we met, to me making you this, a whole year later.",
-      "You went through a lot this year. The sleepless nights, the projects, the grades, everyone wanting things from you all at once. And you still showed up for your friends. You still checked on me. You still said sorry first even when you didn't have to.",
-      "I don't think you see how kind you are to everyone except yourself. I hope this year you get some of that back.",
-      "Thank you for loving my weird side without ever making me feel weird about it. For getting me when I can't even explain myself. For the selfies I never had to ask for and the updates I never had to wonder about.",
-      "I'm sorry I'm not there again. I know a screen isn't the same as actually getting to hug you today. But the distance isn't forever, and I mean that.",
-      "Happy 18th baby. I love you so much.",
+      "We have spent a lot of times together, we went through good days and bad days. Days you cried, days you laugh, days we spent all day just doing nothing, I cherish every single moment with you. Not only that, those times you yapping about your days, you complaining about your groupmates and whatever there is, and we gossiping about whatever tea there is. I love them.",
+      "I love when you act cute around me, be weird and you being yourself. I never imagined i would love a person this much.",
+      "Everytime i look at you, i fall for you over and over again. You are the most prettiest, the most beautiful, the most gorgeous girl. Oh words alone can't express how much i love you baby, and i care so much about you.",
+      "Not to mention all those times where you feel so down and low, (as I am typing this right now) I feel so bad seeing you like that baby. I wish I can just go and fix that thing and see you smile and make you worry-less. But i already know we will go through those things all the time. And i am not tired of it and i will never get tired of it. I love going though hard times with you cuz i am with you. But then again i feel bad that i can't do anything about it. I hope this smol surprise i made last second can make you feel abit better. No matter what happens, i will always be there for you and will always support you babe, i promise. I wish i can make all your problems disappear but i can't.",
+      "Just to let you know i am not ignoring you babe im writing this letter and making this for you cuz this is the fastest thing i can give you right now for your birthday.",
+      "And i love how you and your friends are so close. I felt emotional yesterday also, when your friends were saying each wishes, giving you gifts, you reading their letters, and you are my little emotional little baby, i feel so happy that you have such nice friends especially Kelly. Not only your friends but also me, i wanna be your twinflame also you know...",
+      "xD. Lemme continue, not only your friends but you also have me to rely on, talk to, do everything. I am not only your boyfriend/partner but also your bestfriend.",
+      "Thank you for loving me through my weird side without ever making me feel weird about it. For understanding me when I can't even explain myself. For the selfies I never had to ask for and the updates I never had to wonder about.",
+      "I'm sorry I'm not there again. I know a screen is a poor substitute for actually being able to hug you. But the distance is temporary, and I mean that.. that part is coming.",
+      "I will never stop loving you, i will never get tired of you, your problems are my problems, i will always reassure you baby, whenever you need me just tell me, call me, let me know. You are my highest priority. I care about you more than anything.",
+      "Happy 18th birthday, baby. I love you so much.",
     ],
     signoff: "love,",
   },
 
 
-  /* ---------- 6. REASONS I LOVE YOU ----------
-     These become the flip cards. Front shows the title, back shows the text.
-  */
-  reasons: [
-    { title: "Your smile",         text: "The one that gets me every single time, no matter what kind of day I'm having. Makes me fall for you all over again." },
-    { title: "Your tampo",         text: "Even the sulking is cute. I genuinely can't stay serious about it because you're just that adorable." },
-    { title: "How sweet you are",  text: "Genuinely the sweetest person I've ever met. Not performatively — just naturally, all the time." },
-    { title: "You understand me",  text: "Even when I don't make sense, you get it. You make me feel heard and seen without me having to work for it." },
-    { title: "Your respect",       text: "You always treat me with respect, even when we disagree. That means more than you probably realise." },
-    { title: "You say sorry",      text: "Even when you're the one who's upset, you come back and fix it. That's so rare and I never take it for granted." },
-    { title: "Selfies & updates",  text: "I never have to ask. You just keep me in your day. It's the smallest thing and it's my favourite thing." },
-    { title: "My weird requests",  text: "You never blink. You never think I'm weird. You just say okay. That's everything." },
-    { title: "How hard you try",   text: "You don't give up. On school, on people, on us. You keep chasing what you want even when you're exhausted." },
-    { title: "You carry it well",  text: "Nobody ever sees how much you're holding, or how gracefully you hold it. I see it. I look up to you for it." },
-    { title: "Your voice",         text: "Three hour calls and I still don't want to hang up first. That should tell you something." },
-    { title: "You chose me",       text: "Out of everyone, you picked the guy who does weird things. Best decision either of us ever made." },
-  ],
 
 
   /* ---------- 7. THE QUIZ ----------
      answer = the index of the correct option (0 = first, 1 = second, ...)
+
+     These are the hard version — the wrong options are deliberately
+     close to the right one. Check every answer below is actually right
+     before you send this to her.
   */
   quiz: [
     {
-      q: "When did we first meet?",
-      options: ["September 2025", "December 2025", "January 2026", "June 2025"],
+      q: "Exact name of the place your debut was held?",
+      options: ["7 Cardels Event Center", "7 Cardelle Events Place", "5 Cardels Event Hall", "Cardels Garden Pavilion"],
       answer: 0,
-      onRight: "Correct! That random night :3",
-      onWrong: "Nope — September 2025, baby!",
+      onRight: "Correct. I memorised it from the invitation.",
+      onWrong: "7 Cardels Event Center. I had it memorised, baby.",
     },
     {
-      q: "How long were our calls at our worst (best)?",
-      options: ["30 minutes", "1 hour", "2-3 hours", "10 minutes"],
-      answer: 2,
-      onRight: "Yesss, and we still never hung up first.",
-      onWrong: "2-3 hours! Every single day!",
-    },
-    {
-      q: "What did I make you for our 6th month?",
-      options: ["A playlist", "A website", "A letter", "A video"],
+      q: "What time did your debut actually start?",
+      options: ["3:00 PM", "4:00 PM", "5:00 PM", "6:00 PM"],
       answer: 1,
-      onRight: "Correct — and here's another one hehe",
-      onWrong: "A website! Like this one :3",
+      onRight: "4PM. I was watching the clock all day.",
+      onWrong: "4:00 PM! I was counting down to it.",
     },
     {
-      q: "Which city am I always sending love from?",
-      options: ["Manila", "Batangas", "Singapore", "Cebu"],
+      q: "What day of the week was your debut on?",
+      options: ["Friday", "Saturday", "Sunday", "Monday"],
       answer: 2,
-      onRight: "Singapore to Batangas, always.",
-      onWrong: "Singapore! From your screen to yours.",
+      onRight: "Sunday. Two days before your actual birthday.",
+      onWrong: "Sunday, baby! August 16th.",
     },
     {
-      q: "What do I always say I love that you do without being asked?",
-      options: ["Cook", "Send selfies & updates", "Sing", "Wake up early"],
+      q: "Which of your friends did I name in my letter?",
+      options: ["Kelly", "Kelsey", "Kesha", "Kylie"],
+      answer: 0,
+      onRight: "Kelly! I'm glad you have her.",
+      onWrong: "Kelly! Go read the letter again hehe",
+    },
+    {
+      q: "Besides boyfriend and bestfriend, what did I say I wanna be?",
+      options: ["your soulmate", "your person", "your twinflame", "your safe place"],
+      answer: 2,
+      onRight: "Twinflame. You know me too well.",
+      onWrong: "Your TWINFLAME. I said it in the letter :3",
+    },
+    {
+      q: "How many months in did I make you your first website?",
+      options: ["3 months", "6 months", "9 months", "1 year"],
       answer: 1,
-      onRight: "Exactly. My favourite thing.",
-      onWrong: "Your selfies and updates! Never have to ask.",
+      onRight: "6 months. And now this one.",
+      onWrong: "6 months! Our 6th month anniversary.",
     },
     {
-      q: "Finish it: 'You love me through my weird side without...'",
-      options: ["...telling anyone", "...laughing at me", "...making me feel weird about it", "...complaining"],
+      q: "Which street is your debut venue on?",
+      options: ["P. Burgos St", "Rizal Avenue", "Gov. Antonio Carpio Rd", "Diego Silang St"],
       answer: 2,
-      onRight: "You remembered. 🤍",
-      onWrong: "'...making me feel weird about it.' Still true.",
+      onRight: "Okay that one was mean. Well done.",
+      onWrong: "Gov. Antonio Carpio Rd. Okay that one was unfair.",
+    },
+    {
+      q: "Finish it exactly: 'You love me through my weird side without...'",
+      options: ["...judging me", "...laughing at me", "...telling anyone", "...making me feel weird about it"],
+      answer: 3,
+      onRight: "Word for word. 🤍",
+      onWrong: "'...making me feel weird about it.' Still the truest thing.",
+    },
+    {
+      q: "Which word do I always use for your sulking?",
+      options: ["tampo", "inis", "sungit", "lambing"],
+      answer: 0,
+      onRight: "Tampo. And it's still cute.",
+      onWrong: "Tampo! Your tampo is my favourite thing.",
+    },
+    {
+      q: "How long did our longest daily calls go?",
+      options: ["1-2 hours", "2-3 hours", "4-5 hours", "all night"],
+      answer: 1,
+      onRight: "2-3 hours, every single day.",
+      onWrong: "2-3 hours! And we still never hung up first.",
     },
   ],
 
   // Shown at the end of the quiz depending on score (out of the total).
   quizVerdicts: [
-    { min: 1.0, text: "Perfect. Obviously.",           note: "You know us better than anyone. Not that I doubted you for a second." },
-    { min: 0.7, text: "Almost perfect!",               note: "So close. I'll let it slide because it's your birthday." },
-    { min: 0.4, text: "Hmm, half marks...",            note: "We clearly need another three hour call to review the material." },
-    { min: 0.0, text: "Baby. BABY.",                   note: "It's okay. I'll just have to keep reminding you every day." },
+    { min: 1.0,  text: "Every single one.",     note: "Ten out of ten. Okay you actually scare me a little. I love you." },
+    { min: 0.85, text: "So close!",             note: "One slip. I'm counting that as a pass because it's your birthday." },
+    { min: 0.6,  text: "Not bad, baby.",        note: "More than half. Some of those were genuinely unfair, I'll admit it." },
+    { min: 0.3,  text: "Hmmmm.",                note: "We clearly need another three hour call to go over the material." },
+    { min: 0.0,  text: "Baby. BABY.",           note: "It's okay. I'll just have to keep reminding you every single day." },
   ],
 
 
   /* ---------- 8. THE FINAL SURPRISE ---------- */
   surprise: {
     wish:  "Happy Birthday",
-    // Put your video in assets/video/ and write the filename here.
-    // Leave it as "" to hide the video player entirely.
-    video: "assets/video/message.mp4",
-    note:  "I couldn't be there to say this in person, so I said it the only way I could. Play it when you have a quiet minute to yourself.",
     close: "I love you, baby. Here's to eighteen, and to every birthday after this one that I actually get to spend next to you.",
   },
 

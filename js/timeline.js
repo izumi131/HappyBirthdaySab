@@ -87,10 +87,12 @@ document.addEventListener("DOMContentLoaded", () => {
     snap.setAttribute("aria-label", cap ? `Photo: ${cap}` : `Photo ${i + 1}`);
     snap.style.setProperty("--tilt", TILTS[i % TILTS.length] + "deg");
 
-    // mixed sizes so it reads as a collage rather than a grid
-    if (i % 11 === 0)      snap.classList.add("w2", "h2");
-    else if (i % 7 === 3)  snap.classList.add("w2");
-    else if (i % 5 === 2)  snap.classList.add("h2");
+    // nudge some frames off-centre so the columns don't look rigid
+    if (i % 7 === 2)      snap.classList.add("inset-l");
+    else if (i % 7 === 5) snap.classList.add("inset-r");
+
+    // a few mounted like polaroids, with the caption printed underneath
+    if (cap && i % 2 === 0) snap.classList.add("mount");
 
     if (i % 6 === 1) snap.classList.add("taped");
 
@@ -112,13 +114,16 @@ document.addEventListener("DOMContentLoaded", () => {
       snap.appendChild(note);
     }
 
-    // scatter flowers over roughly every fifth frame
+    // scatter a small set of stickers over roughly every fifth frame —
+    // just the two flowers and the music box, nothing else
     if (i % 5 === 0) {
       const corners = ["tl", "tr", "bl", "br"];
+      const set = [ART.flowerWhite, ART.flowerPink, ART.musicBox];
+      const pick = set[(i / 5) % set.length | 0];
       placeAccent(snap,
-                  i % 10 === 0 ? ART.flowerWhite : ART.flowerPink,
+                  pick,
                   corners[(i / 5) % 4 | 0],
-                  38 + (i % 3) * 9,
+                  pick === ART.musicBox ? 52 : 38 + (i % 3) * 9,
                   (i % 2 ? 1 : -1) * (8 + (i % 4) * 5));
     }
 
@@ -132,11 +137,11 @@ document.addEventListener("DOMContentLoaded", () => {
     grid.appendChild(snap);
   });
 
-  // big soft flowers decorating the section itself
+  // big soft stickers decorating the section itself
   const band = document.getElementById("collageBand");
-  decorateSection(band, ART.flowerWhite, "top:6%;left:-3%;opacity:.28",  190, -16);
-  decorateSection(band, ART.flowerPink,  "bottom:4%;right:-4%;opacity:.24", 220, 22);
-  decorateSection(band, ART.bow,   "top:38%;right:2%;opacity:.2",  120, -12);
+  decorateSection(band, ART.flowerWhite, "top:5%;left:-3%;opacity:.26",     190, -16);
+  decorateSection(band, ART.flowerPink,  "bottom:4%;right:-4%;opacity:.22", 220, 22);
+  decorateSection(band, ART.musicBox,    "top:42%;right:-2%;opacity:.16",   160, -10);
 
   refreshReveal();
   buildPageNav(document.getElementById("pagenav"), PAGES[0], PAGES[2]);

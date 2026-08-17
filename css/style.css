@@ -1,5 +1,5 @@
 /* ============================================================
-   For Maria Sabine — 19th Birthday
+   For Maria Sabine — 18th Birthday
    Royal / princess theme: purple, pink, pastel, gold
    ============================================================ */
 
@@ -159,6 +159,9 @@ p { line-height: 1.85; color: var(--ink-soft); }
   width: min(100% - 2.5rem, var(--maxw));
   margin-inline: auto;
 }
+
+/* the photo wall gets more room than the reading columns do */
+.wrap.wide { width: min(100% - 2.5rem, 1400px); }
 
 section.band {
   padding: clamp(4rem, 11vh, 7.5rem) 0;
@@ -760,64 +763,84 @@ section.band {
 
 /* ============================================================
    SCRAPBOOK COLLAGE
-   A mosaic of white-framed photos at mixed sizes and slight
-   tilts, with flower stickers pinned over the frame corners.
+   A masonry wall of white-framed photos. Photos keep their real
+   shape (no cropping), so the heights vary naturally and it reads
+   like pictures pinned to a board rather than a grid.
    ============================================================ */
 .collage {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
-  grid-auto-rows: 142px;
-  grid-auto-flow: dense;
-  gap: clamp(14px, 2.2vw, 26px);
   position: relative;
+  /* up to 6 columns, each at least 150px — phones get 2, desktop gets a dense wall */
+  columns: 6 150px;
+  column-gap: clamp(14px, 1.8vw, 22px);
 }
 
 /* one framed photo */
 .snap {
   position: relative;
+  display: block;
+  width: 100%;
   cursor: pointer;
   background: #fffdf8;
-  padding: 7px 7px 7px;
+  padding: 7px;
   border-radius: 3px;
   box-shadow: 0 12px 26px rgba(12,3,26,.5), 0 2px 4px rgba(12,3,26,.4);
   transform: rotate(var(--tilt, 0deg));
   transition: transform .45s var(--ease-bounce), box-shadow .45s var(--ease-soft);
+
+  /* never let a frame get split across two columns */
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  page-break-inside: avoid;
+  margin: 0 0 clamp(18px, 2.8vw, 32px);
 }
 .snap:hover,
 .snap:focus-visible {
-  transform: rotate(0deg) scale(1.05);
-  box-shadow: 0 22px 46px rgba(255,126,190,.38);
+  transform: rotate(0deg) scale(1.055);
+  box-shadow: 0 22px 46px rgba(255,126,190,.4);
   z-index: 6;
   outline: none;
 }
 
+/* natural aspect ratio — her portraits stay portraits */
 .snap img {
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
   border-radius: 1px;
   background: #ece0f6;
 }
 
-/* size variants that break up the grid */
-.snap.w2 { grid-column: span 2; }
-.snap.h2 { grid-row: span 2; }
+/* slightly narrower frames nudged left or right, so the columns
+   don't read as four rigid stacks */
+.snap.inset-l { width: 88%; margin-right: auto; }
+.snap.inset-r { width: 88%; margin-left: auto; }
 
-/* a few get a handwritten note across the bottom */
+/* a few are mounted like a proper polaroid, with the caption printed
+   underneath in ink instead of laid over the photo */
+.snap.mount {
+  padding: 11px 11px 40px;
+}
+.snap.mount .note {
+  position: absolute;
+  left: 8px; right: 8px; bottom: 9px;
+  color: #7b3f9c;
+  text-shadow: none;
+}
+
+/* the rest get handwriting across the bottom of the photo */
 .snap .note {
   position: absolute;
-  left: 10px; right: 10px; bottom: 8px;
+  left: 10px; right: 10px; bottom: 9px;
   font-family: var(--font-script);
-  font-size: clamp(1rem, 2.6vw, 1.45rem);
+  font-size: clamp(1rem, 2.6vw, 1.4rem);
   color: #fff;
   text-align: center;
-  text-shadow: 0 2px 10px rgba(0,0,0,.55), 0 0 26px rgba(0,0,0,.35);
+  text-shadow: 0 2px 10px rgba(0,0,0,.6), 0 0 26px rgba(0,0,0,.4);
   pointer-events: none;
   line-height: 1.2;
 }
 
-/* washi tape on a couple of frames */
+/* washi tape on a few frames */
 .snap.taped::before {
   content: '';
   position: absolute;
@@ -828,15 +851,6 @@ section.band {
   border-left: 1px dashed rgba(255,255,255,.55);
   border-right: 1px dashed rgba(255,255,255,.55);
   z-index: 5;
-}
-
-/* on small screens the mosaic collapses to a calm two-up */
-@media (max-width: 560px) {
-  .collage {
-    grid-template-columns: repeat(2, 1fr);
-    grid-auto-rows: 132px;
-  }
-  .snap.w2 { grid-column: span 2; }
 }
 
 /* ---------- PLACED STICKER ACCENTS ---------- */
@@ -1067,74 +1081,6 @@ section.band {
   margin-top: 1.4rem;
 }
 
-/* --- reasons flip cards --- */
-.reasons {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 1.15rem;
-}
-.flip {
-  perspective: 1200px;
-  aspect-ratio: 1;
-  cursor: pointer;
-  border: none;
-  background: none;
-  padding: 0;
-  font-family: inherit;
-}
-.flip:focus-visible { outline: 2px solid var(--gold); outline-offset: 6px; border-radius: 20px; }
-.flip-in {
-  position: relative;
-  width: 100%; height: 100%;
-  transition: transform .8s var(--ease-soft);
-  transform-style: preserve-3d;
-}
-.flip.flipped .flip-in { transform: rotateY(180deg); }
-
-.flip-face {
-  position: absolute;
-  inset: 0;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  border-radius: 20px;
-  display: grid;
-  place-content: center;
-  text-align: center;
-  padding: 1.3rem;
-  border: 1px solid rgba(255,255,255,.2);
-}
-.flip-front {
-  background: linear-gradient(150deg, rgba(255,158,205,.24), rgba(201,164,240,.18));
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
-.flip-front .num {
-  font-family: var(--font-serif);
-  font-size: 2.4rem;
-  color: var(--gold);
-  line-height: 1;
-}
-.flip-front .ttl {
-  font-family: var(--font-serif);
-  font-size: 1.05rem;
-  color: var(--cream);
-  margin-top: .55rem;
-}
-.flip-front .hint {
-  font-size: .62rem;
-  letter-spacing: .2em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-  margin-top: .8rem;
-}
-.flip-back {
-  transform: rotateY(180deg);
-  background: linear-gradient(150deg, #ffeaf6, #f0e0fb);
-  color: #5b2f78;
-  font-size: .9rem;
-  line-height: 1.75;
-}
-
 /* ============================================================
    PAGE: QUIZ
    ============================================================ */
@@ -1242,23 +1188,6 @@ section.band {
 }
 .cake:hover { transform: scale(1.12) rotate(-4deg); }
 
-.video-frame {
-  width: min(100%, 780px);
-  margin: 2rem auto 0;
-  border-radius: var(--radius);
-  overflow: hidden;
-  border: 1px solid rgba(255,255,255,.2);
-  box-shadow: 0 26px 64px rgba(10,2,25,.6);
-  background: #16081f;
-}
-.video-frame video { display: block; width: 100%; height: auto; }
-.video-missing {
-  padding: 3rem 1.6rem;
-  text-align: center;
-  color: var(--ink-faint);
-  font-size: .92rem;
-  line-height: 1.9;
-}
 
 .wish-note {
   max-width: 620px;
