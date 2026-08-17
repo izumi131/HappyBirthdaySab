@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter For You 💌</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<main>
+
+  <section class="band" style="padding-top:7rem">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">I wrote this for you</p>
+        <h2>A Letter</h2>
+        <div class="rule"><i></i></div>
+        <p class="sub" id="envHint">There's something sealed inside. Open it whenever you're ready.</p>
+      </div>
+
+      <!-- sealed envelope -->
+      <div class="envelope-stage" id="envStage">
+        <button class="envelope" id="envelope" aria-label="Open the letter">
+          <div class="env-body"></div>
+          <div class="env-paper"></div>
+          <div class="env-flap"></div>
+          <div class="env-seal">💜</div>
+        </button>
+        <p class="tap-hint">tap to open</p>
+      </div>
+
+      <!-- the letter itself -->
+      <article class="letter hidden" id="letter">
+        <div class="salut" id="salut"></div>
+        <div id="letterBody"></div>
+        <div class="sign" id="sign"></div>
+      </article>
+
+      <div class="skip-row hidden" id="skipRow">
+        <button class="btn ghost" id="skipBtn" type="button">Show me all of it</button>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="band">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">In no particular order</p>
+        <h2>Reasons I love you</h2>
+        <div class="rule"><i></i></div>
+        <p class="sub">Tap each one to turn it over. There are more than this, obviously.</p>
+      </div>
+
+      <div class="reasons" id="reasons"></div>
+    </div>
+  </section>
+
+  <div class="pagenav" id="pagenav"></div>
+
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/letter.js"></script>
+</body>
+</html>

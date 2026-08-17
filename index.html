@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Sabine 👑</title>
+<meta name="description" content="A little something I made for you.">
+
+<meta property="og:title" content="Happy Birthday, Sabine 👑">
+<meta property="og:description" content="A little something I made for you. Open it.">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<main>
+
+  <!-- ============ THE GIFT BOX ============ -->
+  <section class="stage">
+    <div class="wrap">
+
+      <div id="preOpen">
+        <p class="eyebrow">Something is waiting for you</p>
+
+        <div class="giftwrap" id="gift" role="button" tabindex="0" aria-label="Open your gift">
+          <div class="gift-glow"></div>
+          <div class="gift-base"></div>
+          <div class="gift-lid"></div>
+          <div class="bow">
+            <span></span><span></span>
+            <div class="bow-knot"></div>
+          </div>
+        </div>
+
+        <p class="tap-hint">tap to open</p>
+      </div>
+
+      <!-- everything below appears once the box is opened -->
+      <div class="after-open" id="afterOpen">
+
+        <svg class="crown" viewBox="0 0 100 74" aria-hidden="true">
+          <defs>
+            <linearGradient id="cg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0"   stop-color="#fff3cd"/>
+              <stop offset=".5"  stop-color="#f3d68b"/>
+              <stop offset="1"   stop-color="#d4ae5c"/>
+            </linearGradient>
+          </defs>
+          <path fill="url(#cg)" d="M6 62 L2 20 L26 38 L50 6 L74 38 L98 20 L94 62 Z"/>
+          <rect fill="url(#cg)" x="6" y="64" width="88" height="9" rx="4"/>
+          <circle fill="#ff9ecd" cx="50" cy="30" r="4.5"/>
+          <circle fill="#c9a4f0" cx="26" cy="46" r="3.5"/>
+          <circle fill="#c9a4f0" cx="74" cy="46" r="3.5"/>
+        </svg>
+
+        <p class="eyebrow" id="eyebrow">August 18th</p>
+        <h1 class="script hero-name" id="heroName">Sabine</h1>
+        <p class="hero-line" id="tagline"></p>
+
+        <div class="rule"><i></i></div>
+
+        <div class="countdown" id="countdown" aria-live="polite"></div>
+
+        <a href="timeline.html" class="btn" id="enterBtn">Come see 💜</a>
+      </div>
+
+    </div>
+    <div class="scroll-cue">scroll<span>↓</span></div>
+  </section>
+
+
+  <!-- ============ DOORWAYS ============ -->
+  <section class="band">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Made just for you</p>
+        <h2>Everything's in here</h2>
+        <div class="rule"><i></i></div>
+        <p class="sub">Take your time with it. There's no rush — it's your day.</p>
+      </div>
+
+      <div class="doorways">
+        <a href="timeline.html" class="door reveal d1">
+          <span class="ico">🩰</span>
+          <span class="ttl">Our Story</span>
+          <span class="dsc">Every moment that got us here, in order.</span>
+        </a>
+        <a href="letter.html" class="door reveal d2">
+          <span class="ico">💌</span>
+          <span class="ttl">A Letter</span>
+          <span class="dsc">The things I'd say if I were standing there.</span>
+        </a>
+        <a href="quiz.html" class="door reveal d3">
+          <span class="ico">🎀</span>
+          <span class="ttl">A Little Quiz</span>
+          <span class="dsc">How well do you actually know us? Prove it.</span>
+        </a>
+        <a href="surprise.html" class="door reveal d4">
+          <span class="ico">🎁</span>
+          <span class="ttl">Your Surprise</span>
+          <span class="dsc">Save this one for last. I mean it.</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/landing.js"></script>
+</body>
+</html>
