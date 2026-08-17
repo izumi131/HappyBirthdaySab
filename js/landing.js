@@ -91,4 +91,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
   tick();
   const timer = setInterval(tick, 1000);
+
+
+  /* ----- placed stickers ----- */
+  const stage = document.querySelector(".stage");
+  decorateSection(stage, ART.flowerWhite, "top:12%;left:-4%;opacity:.3",   200, -18);
+  decorateSection(stage, ART.flowerPink,  "bottom:14%;right:-4%;opacity:.26", 180, 20);
+
+  const doorBand = document.querySelector("section.band");
+  if (doorBand) {
+    decorateSection(doorBand, ART.musicBox, "bottom:2%;left:-3%;opacity:.22", 170, -10);
+    decorateSection(doorBand, ART.bow,      "top:4%;right:-2%;opacity:.22",   150, 14);
+  }
 });

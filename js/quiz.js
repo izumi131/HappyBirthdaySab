@@ -85,6 +85,13 @@ document.addEventListener("DOMContentLoaded", () => {
     render();
   });
 
+  /* ----- placed stickers ----- */
+  placeAccent(document.getElementById("quiz"), ART.flowerPink,  "tr", 62, 16);
+  placeAccent(document.getElementById("quiz"), ART.flowerWhite, "bl", 54, -12);
+  const band = document.querySelector("section.band");
+  decorateSection(band, ART.lily, "bottom:5%;left:-3%;opacity:.2",  180, -12);
+  decorateSection(band, ART.bow,  "top:8%;right:-2%;opacity:.22",   140, 14);
+
   render();
   buildPageNav(document.getElementById("pagenav"), PAGES[2], PAGES[4]);
 });

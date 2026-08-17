@@ -10,8 +10,8 @@ const DATA = {
 
   /* ---------- 1. THE BASICS ---------- */
   her:      "Maria Sabine",   // shown big on the landing page
-  from:     "William",        // <-- CHANGE THIS to how you want to sign off
-  age:      19,               // the birthday she's turning
+  from:     "Thant",        // <-- CHANGE THIS to how you want to sign off
+  age:      18,               // the birthday she's turning
 
   // Countdown target. Format: YEAR, MONTH-1, DAY, HOUR, MIN
   // NOTE: month is zero-based, so 7 = August.
@@ -21,7 +21,7 @@ const DATA = {
   /* ---------- 2. LANDING PAGE ---------- */
   landing: {
     eyebrow:  "August 18th",
-    tagline:  "Nineteen years of you, and I get to celebrate one of them.",
+    tagline:  "Eighteen years of you, and I get to celebrate one of them.",
     // shown once the countdown hits zero
     bigDay:   "It's your day",
   },
@@ -78,66 +78,71 @@ const DATA = {
   ],
 
 
-  /* ---------- 4. GALLERY ----------
-     Just a grid of photos. Drop files in assets/photos/ and list them.
+  /* ---------- 4. GALLERY (the collage) ----------
+     Two ways to list a photo:
+        "assets/photos/p02.jpg"                        <- plain, no caption
+        { src: "assets/photos/p02.jpg", cap: "hi" }    <- with handwriting on it
+
+     Only give a caption to a few of them. The collage picks the sizes,
+     tilts and flower stickers automatically.
   */
   gallery: [
     { src: "assets/photos/p02.jpg", cap: "my favourite" },
-    { src: "assets/photos/p03.jpg", cap: "that smile" },
-    { src: "assets/photos/p04.jpg", cap: "silly one" },
-    { src: "assets/photos/p05.jpg", cap: "prettiest" },
-    { src: "assets/photos/p06.jpg", cap: "this one" },
-    { src: "assets/photos/p08.jpg", cap: "look at you" },
-    { src: "assets/photos/p09.jpg", cap: "my girl" },
-    { src: "assets/photos/p10.jpg", cap: "cutie" },
-    { src: "assets/photos/p11.jpg", cap: "obsessed" },
-    { src: "assets/photos/p12.jpg", cap: "stop it" },
-    { src: "assets/photos/p13.jpg", cap: "the face" },
-    { src: "assets/photos/p14.jpg", cap: "perfect" },
-    { src: "assets/photos/p15.jpg", cap: "hi baby" },
-    { src: "assets/photos/p16.jpg", cap: "my whole heart" },
-    { src: "assets/photos/p17.jpg", cap: "unreal" },
-    { src: "assets/photos/p18.jpg", cap: "my favourite" },
-    { src: "assets/photos/p19.jpg", cap: "that smile" },
-    { src: "assets/photos/p20.jpg", cap: "silly one" },
-    { src: "assets/photos/p21.jpg", cap: "prettiest" },
-    { src: "assets/photos/p22.jpg", cap: "this one" },
-    { src: "assets/photos/p23.jpg", cap: "look at you" },
-    { src: "assets/photos/p24.jpg", cap: "my girl" },
-    { src: "assets/photos/p25.jpg", cap: "cutie" },
-    { src: "assets/photos/p26.jpg", cap: "obsessed" },
-    { src: "assets/photos/p27.jpg", cap: "stop it" },
-    { src: "assets/photos/p28.jpg", cap: "the face" },
-    { src: "assets/photos/p30.jpg", cap: "perfect" },
-    { src: "assets/photos/p31.jpg", cap: "hi baby" },
-    { src: "assets/photos/p32.jpg", cap: "my whole heart" },
-    { src: "assets/photos/p33.jpg", cap: "unreal" },
-    { src: "assets/photos/p34.jpg", cap: "my favourite" },
-    { src: "assets/photos/p35.jpg", cap: "that smile" },
-    { src: "assets/photos/p37.jpg", cap: "silly one" },
-    { src: "assets/photos/p38.jpg", cap: "prettiest" },
-    { src: "assets/photos/p39.jpg", cap: "this one" },
-    { src: "assets/photos/p40.jpg", cap: "look at you" },
-    { src: "assets/photos/p41.jpg", cap: "my girl" },
-    { src: "assets/photos/p42.jpg", cap: "cutie" },
-    { src: "assets/photos/p43.jpg", cap: "obsessed" },
-    { src: "assets/photos/p44.jpg", cap: "stop it" },
-    { src: "assets/photos/p45.jpg", cap: "the face" },
-    { src: "assets/photos/p48.jpg", cap: "perfect" },
-    { src: "assets/photos/p49.jpg", cap: "hi baby" },
-    { src: "assets/photos/p50.jpg", cap: "my whole heart" },
-    { src: "assets/photos/p51.jpg", cap: "unreal" },
-    { src: "assets/photos/p52.jpg", cap: "my favourite" },
-    { src: "assets/photos/p53.jpg", cap: "that smile" },
-    { src: "assets/photos/p54.jpg", cap: "silly one" },
-    { src: "assets/photos/p55.jpg", cap: "prettiest" },
-    { src: "assets/photos/p56.jpg", cap: "this one" },
-    { src: "assets/photos/p57.jpg", cap: "look at you" },
-    { src: "assets/photos/p58.jpg", cap: "my girl" },
-    { src: "assets/photos/p59.jpg", cap: "cutie" },
-    { src: "assets/photos/p60.jpg", cap: "obsessed" },
-    { src: "assets/photos/p61.jpg", cap: "stop it" },
-    { src: "assets/photos/p62.jpg", cap: "the face" },
+    "assets/photos/p03.jpg",
+    "assets/photos/p04.jpg",
+    "assets/photos/p05.jpg",
+    "assets/photos/p06.jpg",
+    "assets/photos/p08.jpg",
+    "assets/photos/p09.jpg",
+    "assets/photos/p10.jpg",
+    "assets/photos/p11.jpg",
+    "assets/photos/p12.jpg",
+    "assets/photos/p13.jpg",
+    { src: "assets/photos/p14.jpg", cap: "this smile" },
+    "assets/photos/p15.jpg",
+    "assets/photos/p16.jpg",
+    "assets/photos/p17.jpg",
+    "assets/photos/p18.jpg",
+    "assets/photos/p19.jpg",
+    "assets/photos/p20.jpg",
+    "assets/photos/p21.jpg",
+    "assets/photos/p22.jpg",
+    "assets/photos/p23.jpg",
+    "assets/photos/p24.jpg",
+    { src: "assets/photos/p25.jpg", cap: "hi baby" },
+    "assets/photos/p26.jpg",
+    "assets/photos/p27.jpg",
+    "assets/photos/p28.jpg",
+    "assets/photos/p30.jpg",
+    "assets/photos/p31.jpg",
+    "assets/photos/p32.jpg",
+    "assets/photos/p33.jpg",
+    "assets/photos/p34.jpg",
+    "assets/photos/p35.jpg",
+    "assets/photos/p37.jpg",
+    { src: "assets/photos/p38.jpg", cap: "look at you" },
+    "assets/photos/p39.jpg",
+    "assets/photos/p40.jpg",
+    "assets/photos/p41.jpg",
+    "assets/photos/p42.jpg",
+    "assets/photos/p43.jpg",
+    "assets/photos/p44.jpg",
+    "assets/photos/p45.jpg",
+    "assets/photos/p48.jpg",
+    "assets/photos/p49.jpg",
+    "assets/photos/p50.jpg",
+    { src: "assets/photos/p51.jpg", cap: "my girl" },
+    "assets/photos/p52.jpg",
+    "assets/photos/p53.jpg",
+    "assets/photos/p54.jpg",
+    "assets/photos/p55.jpg",
+    "assets/photos/p56.jpg",
+    "assets/photos/p57.jpg",
+    "assets/photos/p58.jpg",
+    "assets/photos/p59.jpg",
+    "assets/photos/p60.jpg",
+    "assets/photos/p61.jpg",
+    { src: "assets/photos/p62.jpg", cap: "mine" },
   ],
 
 
@@ -147,14 +152,14 @@ const DATA = {
   letter: {
     salutation: "Sabine baby,",
     paragraphs: [
-      "Happy birthday, baby. Nineteen. I still can't really wrap my head around how fast this all went — from that one random night we met to me writing you this, a whole year later.",
-      "I've watched you carry so much this year. The sleepless nights, the projects, the grades, everyone's expectations sitting on your shoulders at once. And you never once let it make you smaller. You still showed up for your friends. You still checked on me. You still apologised first even when you didn't have to.",
-      "That's the thing about you that I don't think you see clearly enough. You are so unbelievably kind to everyone except yourself. I hope this year you get to be on the receiving end of even half of what you give out.",
-      "Thank you for loving me through my weird side without ever making me feel weird about it. For understanding me when I can't even explain myself. For the selfies I never had to ask for and the updates I never had to wonder about.",
-      "I'm sorry I'm not there again. I know a screen is a poor substitute for actually being able to hug you today. But the distance is temporary, and I mean that — that part is coming.",
-      "Happy 19th, baby. I love you so much.",
+      "Happy birthday baby. Eighteen. I still can't believe how fast this all went — from that one random night we met, to me making you this, a whole year later.",
+      "You went through a lot this year. The sleepless nights, the projects, the grades, everyone wanting things from you all at once. And you still showed up for your friends. You still checked on me. You still said sorry first even when you didn't have to.",
+      "I don't think you see how kind you are to everyone except yourself. I hope this year you get some of that back.",
+      "Thank you for loving my weird side without ever making me feel weird about it. For getting me when I can't even explain myself. For the selfies I never had to ask for and the updates I never had to wonder about.",
+      "I'm sorry I'm not there again. I know a screen isn't the same as actually getting to hug you today. But the distance isn't forever, and I mean that.",
+      "Happy 18th baby. I love you so much.",
     ],
-    signoff: "Always yours,",
+    signoff: "love,",
   },
 
 
@@ -241,7 +246,7 @@ const DATA = {
     // Leave it as "" to hide the video player entirely.
     video: "assets/video/message.mp4",
     note:  "I couldn't be there to say this in person, so I said it the only way I could. Play it when you have a quiet minute to yourself.",
-    close: "I love you, baby. Here's to nineteen, and to every birthday after this one that I actually get to spend next to you.",
+    close: "I love you, baby. Here's to eighteen, and to every birthday after this one that I actually get to spend next to you.",
   },
 
 
@@ -256,21 +261,23 @@ const DATA = {
      These float up the screen on every page. Add/remove any emoji you like.
      If you upload sticker images instead, see README for how to swap these.
   */
-  floaties: ["🐰", "💜", "🎀", "👑", "🩰", "🌸", "✨", "💗", "🦄", "🧁", "🫧", "🩷"],
+  /* Tiny things that drift quietly up the screen. Keep these small and
+     simple — the real stickers are placed on purpose instead (see below). */
+  floaties: ["✦", "✧", "⋆", "🌸", "🤍", "🩷"],
 
-  /* ---------- 11. STICKER IMAGES ----------
-     Your own cut-out stickers, floating up alongside the emojis.
-     They must be PNGs with a transparent background or they'll
-     show up as ugly rectangles. Add as many as you like.
+
+  /* ---------- 11. PLACED STICKERS ----------
+     These get pinned onto photo corners and section edges, collage style,
+     instead of floating around. Swap any path for your own art —
+     transparent PNG or SVG only, or it'll show up as an ugly rectangle.
   */
-  stickers: [
-    "assets/stickers/AngryBunny.png",
-    "assets/stickers/CatWink.png",
-    "assets/stickers/PinkLily.png",
-    "assets/stickers/MusicBox.png",
-  ],
-
-  // Roughly how often a floating thing is one of your stickers
-  // instead of an emoji. 0 = never, 1 = always.
-  stickerChance: 0.35,
+  art: {
+    flowerWhite: "assets/stickers/flower-white.svg",
+    flowerPink:  "assets/stickers/flower-pink.svg",
+    bow:         "assets/stickers/bow.svg",
+    bunny:       "assets/stickers/AngryBunny.png",
+    cat:         "assets/stickers/CatWink.png",
+    lily:        "assets/stickers/PinkLily.png",
+    musicBox:    "assets/stickers/MusicBox.png",
+  },
 };

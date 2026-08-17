@@ -119,6 +119,16 @@ document.addEventListener("DOMContentLoaded", () => {
     grid.appendChild(card);
   });
 
+  /* ----- placed stickers ----- */
+  // a bunny peeking over the corner of the letter
+  placeAccent(letter, ART.bunny, "br", 92, 8);
+  placeAccent(letter, ART.flowerWhite, "tl", 58, -14);
+
+  const bands = document.querySelectorAll(".band");
+  decorateSection(bands[0], ART.flowerPink, "top:10%;right:-3%;opacity:.22", 180, 18);
+  decorateSection(bands[1], ART.bow,        "top:6%;left:-2%;opacity:.2",    140, -14);
+  decorateSection(bands[1], ART.cat,        "bottom:3%;right:-2%;opacity:.22", 150, 10);
+
   refreshReveal();
   buildPageNav(document.getElementById("pagenav"), PAGES[1], PAGES[3]);
 });

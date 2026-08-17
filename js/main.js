@@ -151,33 +151,55 @@ const Music = {
 };
 
 /* ---------- floating decorations ---------- */
+/* Small, quiet drift in the background — petals and sparkles only.
+   The sticker images are placed deliberately instead (see placeAccent). */
 function spawnFloaty() {
   if (calm || document.hidden) return;
-
-  const useSticker = DATA.stickers && DATA.stickers.length &&
-                     Math.random() < (DATA.stickerChance ?? 0);
-
-  let el;
-  if (useSticker) {
-    el = document.createElement("img");
-    el.src = DATA.stickers[Math.floor(Math.random() * DATA.stickers.length)];
-    el.alt = "";
-    el.className = "floaty sticker";
-    el.style.width = (46 + Math.random() * 54) + "px";
-  } else {
-    el = document.createElement("span");
-    el.className = "floaty";
-    el.textContent = DATA.floaties[Math.floor(Math.random() * DATA.floaties.length)];
-    el.style.fontSize = (16 + Math.random() * 22) + "px";
-  }
-
+  const el = document.createElement("span");
+  el.className = "floaty";
+  el.textContent = DATA.floaties[Math.floor(Math.random() * DATA.floaties.length)];
   el.style.left = Math.random() * 96 + "vw";
-  el.style.setProperty("--dur", (7 + Math.random() * 7) + "s");
-  el.style.setProperty("--spin", (Math.random() * 620 - 310) + "deg");
-  el.style.opacity = 0.55 + Math.random() * 0.4;
+  el.style.fontSize = (11 + Math.random() * 13) + "px";
+  el.style.setProperty("--dur", (9 + Math.random() * 8) + "s");
+  el.style.setProperty("--spin", (Math.random() * 340 - 170) + "deg");
+  el.style.opacity = 0.3 + Math.random() * 0.3;
   document.body.appendChild(el);
   el.addEventListener("animationend", () => el.remove());
 }
+
+/* ---------- placed sticker accents ---------- */
+
+/* Pin a sticker to one corner of an element (which must be positioned). */
+function placeAccent(host, src, corner, size, rot) {
+  const img = document.createElement("img");
+  img.src = src;
+  img.alt = "";
+  img.className = "accent sway " + corner;
+  img.style.width = size + "px";
+  img.style.setProperty("--rot", rot + "deg");
+  img.style.transform = `rotate(${rot}deg)`;
+  host.appendChild(img);
+  return img;
+}
+
+/* Drop a bigger sticker somewhere in a section, behind the content. */
+function decorateSection(section, src, css, size, rot) {
+  const img = document.createElement("img");
+  img.src = src;
+  img.alt = "";
+  img.className = "section-accent";
+  img.style.cssText = css;
+  img.style.width = size + "px";
+  img.style.transform = `rotate(${rot}deg)`;
+  section.appendChild(img);
+}
+
+/* The sticker art used for accents. data.js can override any of these. */
+const ART = Object.assign({
+  flowerWhite: "assets/stickers/flower-white.svg",
+  flowerPink:  "assets/stickers/flower-pink.svg",
+  bow:         "assets/stickers/bow.svg",
+}, (typeof DATA !== "undefined" && DATA.art) || {});
 
 /* ---------- cursor sparkle trail ---------- */
 function initTrail() {

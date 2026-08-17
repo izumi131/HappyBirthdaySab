@@ -70,5 +70,11 @@ document.addEventListener("DOMContentLoaded", () => {
     burstAt(e.clientX, e.clientY, ["🎉", "💜", "🎀", "✨", "🐰"]);
   });
 
+  /* ----- placed stickers ----- */
+  const stage = document.querySelector(".reveal-stage");
+  decorateSection(stage, ART.flowerWhite, "top:8%;left:-4%;opacity:.28",     200, -16);
+  decorateSection(stage, ART.flowerPink,  "bottom:10%;right:-4%;opacity:.24", 190, 20);
+  decorateSection(stage, ART.bunny,       "bottom:4%;left:-2%;opacity:.24",  150, 8);
+
   buildPageNav(document.getElementById("pagenav"), PAGES[3], PAGES[0]);
 });

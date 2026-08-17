@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 100" width="140" height="100">
+  <defs>
+    <linearGradient id="bw" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0"   stop-color="#ffe3f1"/>
+      <stop offset=".5"  stop-color="#ffb6d9"/>
+      <stop offset="1"   stop-color="#e88ab8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- trailing ribbons -->
+  <path d="M66 52 C58 68 50 82 40 96 C50 88 60 74 70 60 Z" fill="url(#bw)" opacity=".9"/>
+  <path d="M74 52 C82 68 90 82 100 96 C90 88 80 74 70 60 Z" fill="url(#bw)" opacity=".9"/>
+
+  <!-- loops -->
+  <path d="M68 48 C48 20 12 22 14 44 C16 64 48 60 68 50 Z" fill="url(#bw)" stroke="#dd7fae" stroke-width="1" stroke-opacity=".45"/>
+  <path d="M72 48 C92 20 128 22 126 44 C124 64 92 60 72 50 Z" fill="url(#bw)" stroke="#dd7fae" stroke-width="1" stroke-opacity=".45"/>
+
+  <!-- knot -->
+  <ellipse cx="70" cy="49" rx="10" ry="9" fill="#ffcfe6" stroke="#dd7fae" stroke-width="1" stroke-opacity=".5"/>
+</svg>

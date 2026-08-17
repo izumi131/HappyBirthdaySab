@@ -1,4 +1,4 @@
-/* ---------- Timeline + gallery + lightbox ---------- */
+/* ---------- Our Story timeline + photo collage + lightbox ---------- */
 
 document.addEventListener("DOMContentLoaded", () => {
 
@@ -6,18 +6,18 @@ document.addEventListener("DOMContentLoaded", () => {
   const shots = [];
 
   /* Missing photo? Show a cute placeholder instead of a broken icon. */
-  function onImgError(img, label) {
-    img.remove();
+  function placeholder(label, fill) {
     const ph = document.createElement("div");
     ph.style.cssText =
-      "aspect-ratio:4/3;display:grid;place-content:center;gap:.4rem;border-radius:2px;" +
+      "width:100%;height:100%;display:grid;place-content:center;gap:.35rem;border-radius:2px;" +
       "background:linear-gradient(150deg,#f3e6fb,#ffe4f1);color:#a274c4;" +
-      "font-size:.72rem;text-align:center;padding:1rem;line-height:1.6";
-    ph.innerHTML = `<div style="font-size:2rem">🐰</div><div>${label}</div>`;
+      "font-size:.68rem;text-align:center;padding:.8rem;line-height:1.5;" +
+      (fill ? "" : "aspect-ratio:4/3;");
+    ph.innerHTML = `<div style="font-size:1.8rem">🐰</div><div>${label}</div>`;
     return ph;
   }
 
-  /* ----- timeline ----- */
+  /* ============ TIMELINE ============ */
   const tl = document.getElementById("timeline");
 
   DATA.timeline.forEach((item, i) => {
@@ -42,7 +42,8 @@ document.addEventListener("DOMContentLoaded", () => {
       cap.textContent = item.cap || "";
 
       img.addEventListener("error", () => {
-        pol.prepend(onImgError(img, "photo goes here"));
+        img.remove();
+        pol.prepend(placeholder("photo goes here", false));
       }, { once: true });
 
       const index = shots.length;
@@ -50,6 +51,11 @@ document.addEventListener("DOMContentLoaded", () => {
       pol.addEventListener("click", () => openLightbox(index));
 
       pol.append(img, cap);
+
+      // a flower tucked into alternating corners, like a taped-on sticker
+      placeAccent(pol, i % 2 ? ART.flowerPink : ART.flowerWhite,
+                  i % 2 ? "tr" : "tl", 54, i % 2 ? 14 : -12);
+
       card.appendChild(pol);
     }
 
@@ -63,38 +69,80 @@ document.addEventListener("DOMContentLoaded", () => {
     tl.appendChild(wrap);
   });
 
-  /* ----- gallery ----- */
-  const gal = document.getElementById("gallery");
 
-  DATA.gallery.forEach(shot => {
-    const cell = document.createElement("div");
-    cell.className = "gal-item reveal";
+  /* ============ COLLAGE ============ */
+  const grid = document.getElementById("collage");
+
+  const TILTS = [-2.4, 1.8, -1.2, 2.6, -1.9, 1.1, -2.8, 2.1];
+
+  DATA.gallery.forEach((entry, i) => {
+    // entries may be a plain filename or { src, cap }
+    const src = typeof entry === "string" ? entry : entry.src;
+    const cap = typeof entry === "string" ? ""    : (entry.cap || "");
+
+    const snap = document.createElement("div");
+    snap.className = "snap reveal";
+    snap.tabIndex = 0;
+    snap.setAttribute("role", "button");
+    snap.setAttribute("aria-label", cap ? `Photo: ${cap}` : `Photo ${i + 1}`);
+    snap.style.setProperty("--tilt", TILTS[i % TILTS.length] + "deg");
+
+    // mixed sizes so it reads as a collage rather than a grid
+    if (i % 11 === 0)      snap.classList.add("w2", "h2");
+    else if (i % 7 === 3)  snap.classList.add("w2");
+    else if (i % 5 === 2)  snap.classList.add("h2");
+
+    if (i % 6 === 1) snap.classList.add("taped");
 
     const img = document.createElement("img");
-    img.src = shot.src;
-    img.alt = shot.cap;
+    img.src = src;
+    img.alt = cap || "";
     img.loading = "lazy";
     img.addEventListener("error", () => {
-      cell.prepend(onImgError(img, "drop a photo here"));
+      img.remove();
+      snap.prepend(placeholder("photo here", true));
     }, { once: true });
 
-    const label = document.createElement("div");
-    label.className = "glabel";
-    label.textContent = shot.cap;
+    snap.appendChild(img);
+
+    if (cap) {
+      const note = document.createElement("div");
+      note.className = "note";
+      note.textContent = cap;
+      snap.appendChild(note);
+    }
+
+    // scatter flowers over roughly every fifth frame
+    if (i % 5 === 0) {
+      const corners = ["tl", "tr", "bl", "br"];
+      placeAccent(snap,
+                  i % 10 === 0 ? ART.flowerWhite : ART.flowerPink,
+                  corners[(i / 5) % 4 | 0],
+                  38 + (i % 3) * 9,
+                  (i % 2 ? 1 : -1) * (8 + (i % 4) * 5));
+    }
 
     const index = shots.length;
-    shots.push(shot);
-    cell.addEventListener("click", () => openLightbox(index));
+    shots.push({ src, cap });
+    snap.addEventListener("click", () => openLightbox(index));
+    snap.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox(index); }
+    });
 
-    cell.append(img, label);
-    gal.appendChild(cell);
+    grid.appendChild(snap);
   });
+
+  // big soft flowers decorating the section itself
+  const band = document.getElementById("collageBand");
+  decorateSection(band, ART.flowerWhite, "top:6%;left:-3%;opacity:.28",  190, -16);
+  decorateSection(band, ART.flowerPink,  "bottom:4%;right:-4%;opacity:.24", 220, 22);
+  decorateSection(band, ART.bow,   "top:38%;right:2%;opacity:.2",  120, -12);
 
   refreshReveal();
   buildPageNav(document.getElementById("pagenav"), PAGES[0], PAGES[2]);
 
 
-  /* ----- lightbox ----- */
+  /* ============ LIGHTBOX ============ */
   const lb    = document.getElementById("lightbox");
   const lbImg = document.getElementById("lbImg");
   const lbCap = document.getElementById("lbCap");

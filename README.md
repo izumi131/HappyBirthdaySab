@@ -42,14 +42,16 @@ The **timeline** uses one photo per memory:
 },
 ```
 
-The **gallery** is just a list:
+The **collage** takes photos two ways — plain, or with handwriting on it:
 
 ```js
 gallery: [
-  { src: "assets/photos/g1.jpg", cap: "my favourite" },
-  { src: "assets/photos/g2.jpg", cap: "that smile" },
+  "assets/photos/p03.jpg",                              // no caption
+  { src: "assets/photos/p14.jpg", cap: "this smile" },   // script text on the photo
 ],
 ```
+
+Only caption a few. The collage picks the sizes, tilts, washi tape and flower stickers on its own, so you never have to lay it out.
 
 Any photo that's missing shows a cute bunny placeholder instead of a broken image, so the site never looks broken while you're still filling it in.
 
@@ -100,7 +102,22 @@ All in `js/data.js`:
 | Flip cards | `reasons:` |
 | Quiz | `quiz:` — `answer` is the index, `0` = first option |
 | Final page | `surprise:` |
-| Floating emojis | `floaties:` |
+| Background drift | `floaties:` — keep these tiny |
+| Sticker art | `art:` — see below |
+
+### Swapping the stickers
+
+Stickers are **placed** on photo corners and section edges rather than floating around. Point any entry in `art:` at your own file:
+
+```js
+art: {
+  flowerWhite: "assets/stickers/flower-white.svg",
+  bunny:       "assets/stickers/AngryBunny.png",
+  ...
+},
+```
+
+They must be **transparent PNG or SVG**. A normal `.jpg` has no transparency and will show up as a rectangle with a background box around it.
 
 **If the site loads to a purple screen saying "data.js has a typo"** — you've almost certainly dropped a comma, dropped a quote mark, or typed an apostrophe inside single quotes (write `"don't"` with double quotes). Press F12 → Console to see the line number.
 

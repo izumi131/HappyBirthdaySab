@@ -422,6 +422,7 @@ section.band {
   text-align: center;
   padding: 5rem 1.25rem 3rem;
   position: relative;
+  overflow: hidden;          /* keeps the big corner stickers from causing scroll */
 }
 
 /* --- the gift box --- */
@@ -757,35 +758,118 @@ section.band {
   .tl-item:nth-child(even)::after { left: 11px; right: auto; }
 }
 
-/* --- gallery grid --- */
-.gallery {
+/* ============================================================
+   SCRAPBOOK COLLAGE
+   A mosaic of white-framed photos at mixed sizes and slight
+   tilts, with flower stickers pinned over the frame corners.
+   ============================================================ */
+.collage {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-  gap: 1.1rem;
-}
-.gal-item {
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  grid-auto-rows: 142px;
+  grid-auto-flow: dense;
+  gap: clamp(14px, 2.2vw, 26px);
   position: relative;
-  border-radius: 16px;
-  overflow: hidden;
+}
+
+/* one framed photo */
+.snap {
+  position: relative;
   cursor: pointer;
-  aspect-ratio: 1;
-  background: rgba(255,255,255,.06);
-  border: 1px solid rgba(255,255,255,.14);
-  transition: transform .4s var(--ease-bounce), box-shadow .4s;
+  background: #fffdf8;
+  padding: 7px 7px 7px;
+  border-radius: 3px;
+  box-shadow: 0 12px 26px rgba(12,3,26,.5), 0 2px 4px rgba(12,3,26,.4);
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform .45s var(--ease-bounce), box-shadow .45s var(--ease-soft);
 }
-.gal-item:hover { transform: translateY(-7px) scale(1.02); box-shadow: 0 18px 40px rgba(201,164,240,.34); }
-.gal-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.gal-item .glabel {
+.snap:hover,
+.snap:focus-visible {
+  transform: rotate(0deg) scale(1.05);
+  box-shadow: 0 22px 46px rgba(255,126,190,.38);
+  z-index: 6;
+  outline: none;
+}
+
+.snap img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 1px;
+  background: #ece0f6;
+}
+
+/* size variants that break up the grid */
+.snap.w2 { grid-column: span 2; }
+.snap.h2 { grid-row: span 2; }
+
+/* a few get a handwritten note across the bottom */
+.snap .note {
   position: absolute;
-  inset: auto 0 0 0;
-  padding: 1.6rem .8rem .7rem;
-  background: linear-gradient(transparent, rgba(20,7,36,.9));
-  font-size: .8rem;
-  color: var(--cream);
-  opacity: 0;
-  transition: opacity .3s;
+  left: 10px; right: 10px; bottom: 8px;
+  font-family: var(--font-script);
+  font-size: clamp(1rem, 2.6vw, 1.45rem);
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 2px 10px rgba(0,0,0,.55), 0 0 26px rgba(0,0,0,.35);
+  pointer-events: none;
+  line-height: 1.2;
 }
-.gal-item:hover .glabel { opacity: 1; }
+
+/* washi tape on a couple of frames */
+.snap.taped::before {
+  content: '';
+  position: absolute;
+  top: -10px; left: 50%;
+  transform: translateX(-50%) rotate(-4deg);
+  width: 62px; height: 21px;
+  background: rgba(255,196,226,.55);
+  border-left: 1px dashed rgba(255,255,255,.55);
+  border-right: 1px dashed rgba(255,255,255,.55);
+  z-index: 5;
+}
+
+/* on small screens the mosaic collapses to a calm two-up */
+@media (max-width: 560px) {
+  .collage {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 132px;
+  }
+  .snap.w2 { grid-column: span 2; }
+}
+
+/* ---------- PLACED STICKER ACCENTS ---------- */
+/* Decoration only — never intercepts a tap. */
+.accent {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  z-index: 7;
+  filter: drop-shadow(0 5px 12px rgba(16,4,34,.5));
+}
+.accent.sway { animation: sway 6s ease-in-out infinite; }
+@keyframes sway {
+  0%,100% { transform: rotate(var(--rot,0deg)) translateY(0); }
+  50%     { transform: rotate(calc(var(--rot,0deg) + 5deg)) translateY(-6px); }
+}
+
+/* corner positions, used on photo frames */
+.accent.tl { top: -18px;    left: -15px;   }
+.accent.tr { top: -18px;    right: -15px;  }
+.accent.bl { bottom: -18px; left: -15px;   }
+.accent.br { bottom: -18px; right: -15px;  }
+
+/* larger accents that decorate a whole section */
+.band { overflow: hidden; }          /* keeps big accents from causing scroll */
+.section-accent {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  opacity: .9;
+  z-index: 0;
+  filter: drop-shadow(0 8px 22px rgba(16,4,34,.45));
+}
 
 /* --- lightbox --- */
 .lightbox {
@@ -1058,6 +1142,7 @@ section.band {
   max-width: 620px;
   margin: 0 auto;
   padding: clamp(1.6rem, 5vw, 2.6rem);
+  position: relative;
 }
 .q-progress {
   height: 7px;
@@ -1141,6 +1226,8 @@ section.band {
   place-items: center;
   text-align: center;
   padding: 6rem 1.25rem 3rem;
+  position: relative;
+  overflow: hidden;
 }
 .big-wish {
   font-size: clamp(2.6rem, 13vw, 7rem);
