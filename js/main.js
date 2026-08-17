@@ -103,14 +103,22 @@ const Music = {
       }, { once: true });
     }
 
+    // No song uploaded yet (or a wrong filename) — don't show a dead button.
+    this.el.addEventListener("error", () => {
+      clearInterval(this.ticker);
+      this.btn.remove();
+      this.el.remove();
+      this.el = null;
+    }, { once: true });
+
     if (sessionStorage.getItem("music-on") === "1") this.play();
 
     // keep the position fresh for the next page
-    setInterval(() => {
-      if (!this.el.paused) sessionStorage.setItem("music-at", this.el.currentTime);
+    this.ticker = setInterval(() => {
+      if (this.el && !this.el.paused) sessionStorage.setItem("music-at", this.el.currentTime);
     }, 1000);
     window.addEventListener("pagehide", () => {
-      sessionStorage.setItem("music-at", this.el.currentTime);
+      if (this.el) sessionStorage.setItem("music-at", this.el.currentTime);
     });
   },
 
@@ -122,8 +130,12 @@ const Music = {
       this.btn.textContent = "♪";
     }).catch(() => {
       // Autoplay was blocked — start on her first tap instead.
-      const kick = () => { this.play(); document.removeEventListener("pointerdown", kick); };
-      document.addEventListener("pointerdown", kick, { once: true });
+      if (this.armed) return;
+      this.armed = true;
+      document.addEventListener("pointerdown", () => {
+        this.armed = false;
+        this.play();
+      }, { once: true });
     });
   },
 
