@@ -37,28 +37,28 @@ const DATA = {
       date:  "September 2025",
       title: "That one random night",
       text:  "The night we met. Neither of us had any idea what this was going to turn into. I'm so glad it did.",
-      photo: "assets/photos/p01.jpg",
+      photo: "assets/photos/p49.jpg",
       cap:   "the beginning",
     },
     {
       date:  "October 2025",
       title: "Barely texting → never hanging up",
       text:  "We went from short replies to calling for two, three hours a day. Somehow we never ran out of things to say.",
-      photo: "assets/photos/p36.jpg",
+      photo: "assets/photos/p55.jpg",
       cap:   "hours on call",
     },
     {
       date:  "December 2025",
       title: "Officially yours",
-      text:  "The day I got to stop calling you 'the girl I like' and start calling you mine.",
-      photo: "assets/photos/p07.jpg",
+      text:  "The day I got to stop calling you 'the girl I love' and start calling you mine.",
+      photo: "assets/photos/valentine.jpg",
       cap:   "us",
     },
     {
       date:  "June 2026",
       title: "Six months",
       text:  "Half a year of you. I made you a little website that day too. I guess this is our thing now.",
-      photo: "assets/photos/p29.jpg",
+      photo: "assets/photos/p15.jpg",
       cap:   "6 months",
     },
     {
@@ -72,34 +72,35 @@ const DATA = {
       date:  "August 18, 2026",
       title: "Today",
       text:  "And now this. Happy birthday, baby.",
-      photo: "assets/photos/p46.jpg",
+      photo: "assets/photos/p30.jpg",
       cap:   "happy birthday",
     },
   ],
 
 
   /* ---------- 4. GALLERY (the collage) ----------
-     Two ways to list a photo:
-        "assets/photos/p02.jpg"                        <- plain, no caption
-        { src: "assets/photos/p02.jpg", cap: "hi" }    <- with handwriting on it
+     Each entry can take either form —
+        "assets/photos/p03.jpg"                        <- plain, no caption
+        { src: "assets/photos/p03.jpg", cap: "hi" }    <- with handwriting on it
 
      Only give a caption to a few of them. The collage picks the sizes,
      tilts and flower stickers automatically.
   */
   gallery: [
-    { src: "assets/photos/p02.jpg", cap: "my favourite" },
+    { src: "assets/photos/p01.jpg", cap: "my favourite" },
+    "assets/photos/p02.jpg",
     "assets/photos/p03.jpg",
     "assets/photos/p04.jpg",
     "assets/photos/p05.jpg",
     "assets/photos/p06.jpg",
+    "assets/photos/p07.jpg",
     "assets/photos/p08.jpg",
     "assets/photos/p09.jpg",
     "assets/photos/p10.jpg",
     "assets/photos/p11.jpg",
-    "assets/photos/p12.jpg",
+    { src: "assets/photos/p12.jpg", cap: "this smile" },
     "assets/photos/p13.jpg",
-    { src: "assets/photos/p14.jpg", cap: "this smile" },
-    "assets/photos/p15.jpg",
+    "assets/photos/p14.jpg",
     "assets/photos/p16.jpg",
     "assets/photos/p17.jpg",
     "assets/photos/p18.jpg",
@@ -108,19 +109,19 @@ const DATA = {
     "assets/photos/p21.jpg",
     "assets/photos/p22.jpg",
     "assets/photos/p23.jpg",
-    "assets/photos/p24.jpg",
-    { src: "assets/photos/p25.jpg", cap: "hi baby" },
+    { src: "assets/photos/p24.jpg", cap: "hi baby" },
+    "assets/photos/p25.jpg",
     "assets/photos/p26.jpg",
     "assets/photos/p27.jpg",
     "assets/photos/p28.jpg",
-    "assets/photos/p30.jpg",
+    "assets/photos/p29.jpg",
     "assets/photos/p31.jpg",
     "assets/photos/p32.jpg",
     "assets/photos/p33.jpg",
-    "assets/photos/p34.jpg",
     "assets/photos/p35.jpg",
-    "assets/photos/p37.jpg",
-    { src: "assets/photos/p38.jpg", cap: "look at you" },
+    "assets/photos/p36.jpg",
+    { src: "assets/photos/p37.jpg", cap: "look at you" },
+    "assets/photos/p38.jpg",
     "assets/photos/p39.jpg",
     "assets/photos/p40.jpg",
     "assets/photos/p41.jpg",
@@ -128,14 +129,13 @@ const DATA = {
     "assets/photos/p43.jpg",
     "assets/photos/p44.jpg",
     "assets/photos/p45.jpg",
+    "assets/photos/p46.jpg",
     "assets/photos/p48.jpg",
-    "assets/photos/p49.jpg",
-    "assets/photos/p50.jpg",
-    { src: "assets/photos/p51.jpg", cap: "my girl" },
+    { src: "assets/photos/p50.jpg", cap: "my girl" },
+    "assets/photos/p51.jpg",
     "assets/photos/p52.jpg",
     "assets/photos/p53.jpg",
     "assets/photos/p54.jpg",
-    "assets/photos/p55.jpg",
     "assets/photos/p56.jpg",
     "assets/photos/p57.jpg",
     "assets/photos/p58.jpg",
@@ -263,6 +263,9 @@ const DATA = {
   /* ---------- 8. THE FINAL SURPRISE ---------- */
   surprise: {
     wish:  "Happy Birthday",
+    // A photo on the final page. Set photo to "" to leave it out.
+    photo:    "assets/photos/p34.jpg",
+    photoCap: "heres to the pic where we are tgt :p",
     close: "I love you, baby. Here's to eighteen, and to every birthday after this one that I actually get to spend next to you.",
   },
 

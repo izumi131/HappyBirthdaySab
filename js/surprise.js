@@ -11,6 +11,28 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("wishClose").textContent = DATA.surprise.close;
   document.getElementById("finalSign").innerHTML  = `— ${DATA.from} 🤍`;
 
+  /* the photo of the two of you, mounted like a polaroid */
+  if (DATA.surprise.photo) {
+    const slot  = document.getElementById("photoSlot");
+    const frame = document.createElement("div");
+    frame.className = "surprise-photo";
+
+    const img = document.createElement("img");
+    img.src = DATA.surprise.photo;
+    img.alt = DATA.surprise.photoCap || "us";
+    img.addEventListener("error", () => frame.remove(), { once: true });
+
+    const cap = document.createElement("div");
+    cap.className = "cap";
+    cap.textContent = DATA.surprise.photoCap || "";
+
+    frame.append(img, cap);
+    slot.appendChild(frame);
+
+    placeAccent(frame, ART.flowerWhite, "tl", 56, -14);
+    placeAccent(frame, ART.flowerPink,  "br", 48, 16);
+  }
+
   let wished = false;
 
   function makeWish() {
