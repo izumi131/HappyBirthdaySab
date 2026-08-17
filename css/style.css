@@ -275,6 +275,10 @@ section.band {
   will-change: transform, opacity;
   animation: floatUp var(--dur, 7s) linear forwards;
 }
+.floaty.sticker {
+  height: auto;
+  filter: drop-shadow(0 6px 14px rgba(20,6,40,.45));
+}
 @keyframes floatUp {
   0%   { transform: translateY(0) rotate(0deg)   scale(.7); opacity: 0; }
   12%  { opacity: .95; }

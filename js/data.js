@@ -10,7 +10,6 @@ const DATA = {
 
   /* ---------- 1. THE BASICS ---------- */
   her:      "Maria Sabine",   // shown big on the landing page
-  nickname: "baby",           // used in a few sentences
   from:     "William",        // <-- CHANGE THIS to how you want to sign off
   age:      19,               // the birthday she's turning
 
@@ -258,4 +257,20 @@ const DATA = {
      If you upload sticker images instead, see README for how to swap these.
   */
   floaties: ["🐰", "💜", "🎀", "👑", "🩰", "🌸", "✨", "💗", "🦄", "🧁", "🫧", "🩷"],
+
+  /* ---------- 11. STICKER IMAGES ----------
+     Your own cut-out stickers, floating up alongside the emojis.
+     They must be PNGs with a transparent background or they'll
+     show up as ugly rectangles. Add as many as you like.
+  */
+  stickers: [
+    "assets/stickers/AngryBunny.png",
+    "assets/stickers/CatWink.png",
+    "assets/stickers/PinkLily.png",
+    "assets/stickers/MusicBox.png",
+  ],
+
+  // Roughly how often a floating thing is one of your stickers
+  // instead of an emoji. 0 = never, 1 = always.
+  stickerChance: 0.35,
 };

@@ -141,11 +141,25 @@ const Music = {
 /* ---------- floating decorations ---------- */
 function spawnFloaty() {
   if (calm || document.hidden) return;
-  const el = document.createElement("span");
-  el.className = "floaty";
-  el.textContent = DATA.floaties[Math.floor(Math.random() * DATA.floaties.length)];
+
+  const useSticker = DATA.stickers && DATA.stickers.length &&
+                     Math.random() < (DATA.stickerChance ?? 0);
+
+  let el;
+  if (useSticker) {
+    el = document.createElement("img");
+    el.src = DATA.stickers[Math.floor(Math.random() * DATA.stickers.length)];
+    el.alt = "";
+    el.className = "floaty sticker";
+    el.style.width = (46 + Math.random() * 54) + "px";
+  } else {
+    el = document.createElement("span");
+    el.className = "floaty";
+    el.textContent = DATA.floaties[Math.floor(Math.random() * DATA.floaties.length)];
+    el.style.fontSize = (16 + Math.random() * 22) + "px";
+  }
+
   el.style.left = Math.random() * 96 + "vw";
-  el.style.fontSize = (16 + Math.random() * 22) + "px";
   el.style.setProperty("--dur", (7 + Math.random() * 7) + "s");
   el.style.setProperty("--spin", (Math.random() * 620 - 310) + "deg");
   el.style.opacity = 0.55 + Math.random() * 0.4;
