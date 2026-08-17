@@ -260,7 +260,7 @@ const DATA = {
      Put your song in assets/audio/ and write the filename.
      Leave as "" if you don't want music.
   */
-  music: "assets/audio/song.mp3",
+  music: "assets/audio/risk-it-all.mp3",
 
 
   /* ---------- 10. FLOATING DECORATIONS ----------

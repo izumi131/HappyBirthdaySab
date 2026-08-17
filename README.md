@@ -64,12 +64,14 @@ Any photo that's missing shows a cute bunny placeholder instead of a broken imag
 Put an `.mp3` in `assets/audio/` and set:
 
 ```js
-music: "assets/audio/song.mp3",
+music: "assets/audio/risk-it-all.mp3",
 ```
 
-Set it to `""` if you don't want music at all.
+Set it to `""` if you don't want music at all. If the file is missing or the name doesn't match, the music button just hides itself rather than sitting there doing nothing.
 
-Keep it **under ~8MB**. The music button sits in the bottom-right corner, and the song keeps playing (and keeps its place) as she moves between pages. Browsers block audio until she taps something, so it starts the moment she opens the gift box.
+**Avoid spaces in the filename** — use `my-song.mp3`, not `My Song.mp3`. Spaces have to be escaped in a URL and are a common cause of "works locally, breaks on GitHub Pages".
+
+Keep it **under ~8MB**. The music button sits in the bottom-right corner, and the song keeps playing *and keeps its place* as she moves between pages. Browsers block audio until she taps something, so it starts the moment she opens the gift box.
 
 ---
 
