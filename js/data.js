@@ -171,92 +171,78 @@ const DATA = {
 
 
   /* ---------- 7. THE QUIZ ----------
-     answer = the index of the correct option (0 = first, 1 = second, ...)
+     Two kinds of question:
 
-     These are the hard version — the wrong options are deliberately
-     close to the right one. Check every answer below is actually right
-     before you send this to her.
+       multiple choice -> give it `options` and `answer`
+                          (`answer` is the index: 0 = first option)
+
+       typed answer    -> set `type: "type"` and give it `keywords`.
+                          She gets it right if her answer contains ALL the
+                          words in ANY ONE of the keyword groups, so she
+                          doesn't have to phrase it exactly like you.
+                          `reveal` is shown if she gets it wrong.
   */
   quiz: [
     {
-      q: "Exact name of the place your debut was held?",
-      options: ["7 Cardels Event Center", "7 Cardelle Events Place", "5 Cardels Event Hall", "Cardels Garden Pavilion"],
-      answer: 0,
-      onRight: "Correct. I memorised it from the invitation.",
-      onWrong: "7 Cardels Event Center. I had it memorised, baby.",
-    },
-    {
-      q: "What time did your debut actually start?",
-      options: ["3:00 PM", "4:00 PM", "5:00 PM", "6:00 PM"],
+      q: "Easy one first — what date is our anniversary? :3",
+      options: ["December 8", "December 10", "December 12", "November 10"],
       answer: 1,
-      onRight: "4PM. I was watching the clock all day.",
-      onWrong: "4:00 PM! I was counting down to it.",
+      onRight: "Obviously. December 10th.",
+      onWrong: "December 10th, baby!! :(",
     },
     {
-      q: "What day of the week was your debut on?",
-      options: ["Friday", "Saturday", "Sunday", "Monday"],
+      q: "Which day did we first meet online?",
+      options: ["September 27", "September 30", "September 29", "October 1"],
       answer: 2,
-      onRight: "Sunday. Two days before your actual birthday.",
-      onWrong: "Sunday, baby! August 16th.",
+      onRight: "September 29th. The day that started all of this.",
+      onWrong: "September 29th! Our very first day.",
     },
     {
-      q: "Which of your friends did I name in my letter?",
-      options: ["Kelly", "Kelsey", "Kesha", "Kylie"],
+      q: "That one random night, on call at 2am — what happened to me?",
+      type: "type",
+      placeholder: "type it out...",
+      keywords: [["phone", "died"], ["phone", "battery"], ["phone", "outside"],
+                 ["phone", "off"], ["died", "outside"]],
+      reveal: "my phone died while i was outside 😭",
+      onRight: "YOU REMEMBERED HAHAHA",
+      onWrong: "My phone died while I was outside! 😭",
+    },
+    {
+      q: "What was the first gift I ever gave you?",
+      type: "type",
+      placeholder: "type it out...",
+      keywords: [["stats"], ["statsfm"], ["spotify", "stats"]],
+      reveal: "stats.fm premier/pro :3",
+      onRight: "Yesss. stats.fm premier/pro.",
+      onWrong: "stats.fm premier/pro! Our first one :3",
+    },
+    {
+      q: "Which day did we become partners in MLBB?",
+      options: ["November 13", "November 16", "November 15",
+                "November 12", "November 17", "November 14"],
+      answer: 2,
+      onRight: "November 15th. My ride or die.",
+      onWrong: "November 15th! Okay that one was evil, sorry.",
+    },
+    {
+      q: "What was the first pic you ever sent me, and why?",
+      options: ["the one where you got allergies",
+                "a selfie, cuz I sent you an insta reel",
+                "the bikini pic",
+                "the one from your insta highlight"],
       answer: 0,
-      onRight: "Kelly! I'm glad you have her.",
-      onWrong: "Kelly! Go read the letter again hehe",
-    },
-    {
-      q: "Besides boyfriend and bestfriend, what did I say I wanna be?",
-      options: ["your soulmate", "your person", "your twinflame", "your safe place"],
-      answer: 2,
-      onRight: "Twinflame. You know me too well.",
-      onWrong: "Your TWINFLAME. I said it in the letter :3",
-    },
-    {
-      q: "How many months in did I make you your first website?",
-      options: ["3 months", "6 months", "9 months", "1 year"],
-      answer: 1,
-      onRight: "6 months. And now this one.",
-      onWrong: "6 months! Our 6th month anniversary.",
-    },
-    {
-      q: "Which street is your debut venue on?",
-      options: ["P. Burgos St", "Rizal Avenue", "Gov. Antonio Carpio Rd", "Diego Silang St"],
-      answer: 2,
-      onRight: "Okay that one was mean. Well done.",
-      onWrong: "Gov. Antonio Carpio Rd. Okay that one was unfair.",
-    },
-    {
-      q: "Finish it exactly: 'You love me through my weird side without...'",
-      options: ["...judging me", "...laughing at me", "...telling anyone", "...making me feel weird about it"],
-      answer: 3,
-      onRight: "Word for word. 🤍",
-      onWrong: "'...making me feel weird about it.' Still the truest thing.",
-    },
-    {
-      q: "Which word do I always use for your sulking?",
-      options: ["tampo", "inis", "sungit", "lambing"],
-      answer: 0,
-      onRight: "Tampo. And it's still cute.",
-      onWrong: "Tampo! Your tampo is my favourite thing.",
-    },
-    {
-      q: "How long did our longest daily calls go?",
-      options: ["1-2 hours", "2-3 hours", "4-5 hours", "all night"],
-      answer: 1,
-      onRight: "2-3 hours, every single day.",
-      onWrong: "2-3 hours! And we still never hung up first.",
+      onRight: "The allergies one HAHAHA. Still my favourite.",
+      onWrong: "The one where you got allergies!! How could you forget",
     },
   ],
 
   // Shown at the end of the quiz depending on score (out of the total).
   quizVerdicts: [
-    { min: 1.0,  text: "Every single one.",     note: "Ten out of ten. Okay you actually scare me a little. I love you." },
-    { min: 0.85, text: "So close!",             note: "One slip. I'm counting that as a pass because it's your birthday." },
-    { min: 0.6,  text: "Not bad, baby.",        note: "More than half. Some of those were genuinely unfair, I'll admit it." },
-    { min: 0.3,  text: "Hmmmm.",                note: "We clearly need another three hour call to go over the material." },
-    { min: 0.0,  text: "Baby. BABY.",           note: "It's okay. I'll just have to keep reminding you every single day." },
+    { min: 1.0,  text: "All of them.",     note: "Six out of six. Okay you actually scare me a little. I love you." },
+    { min: 0.8,  text: "So close!",        note: "One slip. I'm counting that as a pass because it's your birthday." },
+    { min: 0.6,  text: "Not bad, baby.",   note: "More than half. Some of those were genuinely unfair, I'll admit it." },
+    { min: 0.34, text: "Hmmmm.",           note: "We clearly need another three hour call to go over the material." },
+    { min: 0.0,  text: "Baby. BABY.",      note: "It's okay. I'll just have to keep reminding you every single day." },
   ],
 
 

@@ -1138,6 +1138,49 @@ section.band {
 .q-opt.right { background: linear-gradient(120deg, rgba(140,240,190,.32), rgba(110,220,170,.2)); border-color: #6fe0ad; }
 .q-opt.wrong { background: linear-gradient(120deg, rgba(255,130,160,.3), rgba(240,110,140,.2)); border-color: #ff8ca6; }
 
+/* typed-answer questions */
+.q-input-row {
+  display: flex;
+  gap: .65rem;
+  flex-wrap: wrap;
+  align-items: stretch;
+}
+.q-input {
+  flex: 1 1 200px;
+  min-width: 0;
+  padding: .95rem 1.15rem;
+  border-radius: 15px;
+  border: 1px solid rgba(255,255,255,.22);
+  background: rgba(255,255,255,.07);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: .98rem;
+  transition: border-color .25s, background .25s;
+}
+.q-input::placeholder { color: var(--ink-faint); font-weight: 500; }
+.q-input:focus {
+  outline: none;
+  border-color: var(--pink);
+  background: rgba(255,255,255,.13);
+}
+.q-input.right { border-color: #6fe0ad; background: rgba(140,240,190,.2); }
+.q-input.wrong { border-color: #ff8ca6; background: rgba(255,130,160,.18); }
+.q-input:disabled { opacity: 1; }   /* stays readable after answering */
+
+.q-input-row .btn { flex: 0 0 auto; }
+
+/* the real answer, shown when she doesn't get it */
+.q-reveal {
+  margin-top: 1rem;
+  font-family: var(--font-hand);
+  font-weight: 600;
+  font-size: clamp(1.2rem, 4vw, 1.5rem);
+  color: var(--gold);
+  text-align: center;
+  line-height: 1.35;
+}
+
 .q-feedback {
   margin-top: 1.2rem;
   min-height: 2.4rem;
